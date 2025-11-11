@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seminário: Professores e Professauros</title>
+    <!-- Carrega o Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Carrega a fonte Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Define a fonte Inter como padrão e um fundo gradiente */
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%); /* DE: roxo/azul PARA: verde/esmeralda */
+            scroll-behavior: smooth;
+        }
+        /* Estilo para o botão de navegação ativo */
+        .nav-button.active {
+            background-color: #ecfdf5; /* DE: roxo claro PARA: esmeralda claro */
+            color: #065f46; /* DE: roxo escuro PARA: esmeralda escuro */
+            font-weight: 700;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        /* Transição suave para o conteúdo do slide (embora 'hidden' não transicione, isso prepara para futuras animações) */
+        .slide-content {
+            transition: all 0.3s ease-in-out;
+        }
+        /* Animação de fade-in para os cartões */
+        .card-animate {
+            animation: fadeIn 0.5s ease-out forwards;
+            opacity: 0;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- BARRA DE NAVEGAÇÃO FIXA -->
+    <nav class="bg-gradient-to-r from-green-600 to-emerald-600 p-4 shadow-2xl sticky top-0 z-50">
+        <div class="container mx-auto flex flex-wrap justify-center items-center gap-2">
+            <!-- Botões de navegação que chamam a função showSlide() -->
+            <button onclick="showSlide('slide-introducao', this)" class="nav-button text-white font-semibold py-2 px-4 rounded-full hover:bg-green-700 transition-all duration-200 text-sm">
+                Introdução
+            </button>
+            <button onclick="showSlide('slide-1', this)" class="nav-button text-white font-semibold py-2 px-4 rounded-full hover:bg-green-700 transition-all duration-200 text-sm">
+                Abertura
+            </button>
+            <button onclick="showSlide('slide-2', this)" class="nav-button text-white font-semibold py-2 px-4 rounded-full hover:bg-green-700 transition-all duration-200 text-sm">
+                A Metáfora
+            </button>
+            <button onclick="showSlide('slide-3', this)" class="nav-button text-white font-semibold py-2 px-4 rounded-full hover:bg-green-700 transition-all duration-200 text-sm">
+                Mudança de Eixo
+            </button>
+            <button onclick="showSlide('slide-4', this)" class="nav-button text-white font-semibold py-2 px-4 rounded-full hover:bg-green-700 transition-all duration-200 text-sm">
+                Conceitos
+            </button>
+            <button onclick="showSlide('slide-5', this)" class="nav-button text-white font-semibold py-2 px-4 rounded-full hover:bg-green-700 transition-all duration-200 text-sm">
+                Avaliação
+            </button>
+            <button onclick="showSlide('slide-6', this)" class="nav-button text-white font-semibold py-2 px-4 rounded-full hover:bg-green-700 transition-all duration-200 text-sm">
+                P.L.A.C.A.
+            </button>
+            <button onclick="showSlide('slide-7', this)" class="nav-button text-white font-semibold py-2 px-4 rounded-full hover:bg-green-700 transition-all duration-200 text-sm">
+                Exemplos
+            </button>
+            <button onclick="showSlide('slide-8', this)" class="nav-button text-white font-semibold py-2 px-4 rounded-full hover:bg-green-700 transition-all duration-200 text-sm">
+                Conclusão
+            </button>
+        </div>
+    </nav>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="container mx-auto p-4 md:p-8">
+
+        <!-- CABEÇALHO ADICIONADO -->
+        <header class="text-center mb-8 p-6 bg-white rounded-2xl shadow-lg border border-green-100 card-animate flex flex-wrap justify-between items-center">
+            <div class="text-left md:mr-8">
+                <h1 class="text-3xl md:text-4xl font-extrabold text-green-800 mb-3">
+                    Professores e Professauros - Celso Antunes
+                </h1>
+                <p class="text-lg md:text-xl font-semibold text-emerald-700">
+                    Discentes: MATHEUS ANDRADE DOS PASSOS e PAULA TAINAR GOMES BEZERRA
+                </p>
+            </div>
+            <div class="bg-green-600 text-white text-3xl font-bold p-4 rounded-lg flex items-center justify-center shadow-md mt-4 md:mt-0">
+                IFS
+            </div>
+        </header>
+
+        <!-- SLIDE: Introdução -->
+        <div id="slide-introducao" class="slide-content space-y-6">
+            <div class="card-animate bg-white p-6 md:p-8 rounded-2xl shadow-xl border border-green-100">
+                <h1 class="text-3xl md:text-4xl font-extrabold text-green-800 mb-4">Introdução: "Professores e Professauros" de Celso Antunes</h1>
+                <p class="text-lg text-gray-700 leading-relaxed mb-4">
+                    O livro "Professores e Professauros: Reflexões sobre a aula e práticas pedagógicas diversas" é uma provocação necessária ao sistema educacional, centrada na distinção entre o "professor" e o "professauro".
+                </p>
+                <p class="text-lg text-gray-700 leading-relaxed">
+                    O "professauro" é o docente preso a um modelo obsoleto, onde o professor é o centro e o aluno um receptor passivo. A aula é repetitiva e a avaliação é punitiva. Em oposição, o "professor" moderno, alinhado à "Escola Nova", muda o eixo para a "centralização do aprender". O aluno torna-se protagonista e o docente é um facilitador que "ajuda o aluno a aprender".
+                </p>
+            </div>
+            
+            <div class="card-animate bg-white p-6 md:p-8 rounded-2xl shadow-xl border border-green-100" style="animation-delay: 0.1s;">
+                <h2 class="text-2xl font-bold text-emerald-700 mb-3">Conceitos Desconstruídos</h2>
+                <ul class="list-disc list-inside space-y-2 text-lg text-gray-700">
+                    <li><strong class="font-semibold">Aula:</strong> Deixa de ser um espaço físico para ser uma "situação de aprendizagem".</li>
+                    <li><strong class="font-semibold">Aprender:</strong> Não é reter informação, mas "construir significados" a partir do confronto com a realidade.</li>
+                    <li><strong class="font-semibold">Informação vs. Conhecimento:</strong> Informação são dados brutos. Conhecimento é o produto da interação entre o indivíduo, a informação e o significado.</li>
+                </ul>
+            </div>
+            
+            <div class="card-animate bg-white p-6 md:p-8 rounded-2xl shadow-xl border border-green-100" style="animation-delay: 0.2s;">
+                <h2 class="text-2xl font-bold text-emerald-700 mb-3">A Aula Excelente (P.L.A.C.A.)</h2>
+                <p class="text-lg text-gray-700 mb-3">Uma aula só é excelente se "ajudou o aluno a construir sua própria aprendizagem".</p>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 text-center">
+                    <div class="bg-green-50 p-4 rounded-lg shadow-md border border-green-200"><strong class="text-green-700 text-lg">P</strong>rotagonismo</div>
+                    <div class="bg-emerald-50 p-4 rounded-lg shadow-md border border-emerald-200"><strong class="text-emerald-700 text-lg">L</strong>inguagem</div>
+                    <div class="bg-green-50 p-4 rounded-lg shadow-md border border-green-200"><strong class="text-green-700 text-lg">A</strong>dministração de Competências</div>
+                    <div class="bg-emerald-50 p-4 rounded-lg shadow-md border border-emerald-200"><strong class="text-emerald-700 text-lg">C</strong>onstrução de Conhecimentos</div>
+                    <div class="bg-green-50 p-4 rounded-lg shadow-md border border-green-200"><strong class="text-green-700 text-lg">A</strong>utoavaliação</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 1: Abertura -->
+        <div id="slide-1" class="slide-content hidden">
+            <div class="card-animate text-center bg-white p-8 md:p-12 rounded-2xl shadow-2xl border border-green-100">
+                <h1 class="text-4xl md:text-5xl font-extrabold text-green-800 mb-4">Professores e Professauros</h1>
+                <h2 class="text-2xl md:text-3xl font-semibold text-emerald-700 mb-8">O que define uma aula excelente?</h2>
+                <p class="text-xl text-gray-600 mb-10">Uma análise das reflexões de Celso Antunes</p>
+                <div class="bg-yellow-100 border-l-4 border-yellow-500 text-yellow-800 p-6 rounded-lg shadow-lg">
+                    <p class="text-2xl font-bold italic">"Nem todos os dinossauros estão extintos!".</p>
+                    <p class="text-lg mt-2">O que isso significa na educação?</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 2: A Metáfora Central -->
+        <div id="slide-2" class="slide-content hidden space-y-6">
+            <h1 class="card-animate text-3xl md:text-4xl font-extrabold text-green-800 text-center">A Metáfora Central</h1>
+            <div class="md:flex md:space-x-6 space-y-6 md:space-y-0">
+                <!-- Card Professauro -->
+                <div class="card-animate md:w-1/2 bg-white p-6 md:p-8 rounded-2xl shadow-xl border border-red-100" style="animation-delay: 0.1s;">
+                    <h2 class="text-3xl font-bold text-red-700 mb-4 flex items-center"><span class="text-4xl mr-3">🦕</span> Quem é o "Professauro"?</h2>
+                    <p class="text-lg text-gray-700 mb-4">Não é um xingamento, mas um professor "de outros tempos".</p>
+                    <ul class="list-disc list-inside space-y-2 text-lg text-gray-700">
+                        <li>Resiste ao novo e vê o aluno como um "cliente chato" ou espectador.</li>
+                        <li>Sua aula é uma "repetitividade de informações".</li>
+                        <li>Preso a um modelo pedagógico obsoleto.</li>
+                        <li>Foco na memorização e no silêncio.</li>
+                    </ul>
+                </div>
+                <!-- Card Professor -->
+                <div class="card-animate md:w-1/2 bg-white p-6 md:p-8 rounded-2xl shadow-xl border border-green-100" style="animation-delay: 0.2s;">
+                    <h2 class="text-3xl font-bold text-green-700 mb-4 flex items-center"><span class="text-4xl mr-3">👨‍🏫</span> Quem é o "Professor"?</h2>
+                     <p class="text-lg text-gray-700 mb-4">Vê a aula como uma "oportunidade ímpar de aprender e crescer".</p>
+                    <ul class="list-disc list-inside space-y-2 text-lg text-gray-700">
+                        <li>Percebe os alunos como "protagonistas".</li>
+                        <li>Provoca reflexão e estimula competências.</li>
+                        <li>Opera a mudança para a "centralização do aprender".</li>
+                        <li>Ajuda o aluno a construir sua aprendizagem.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="card-animate bg-green-50 p-6 rounded-2xl shadow-lg border border-green-200 text-center" style="animation-delay: 0.3s;">
+                <p class="text-xl italic text-green-900 font-semibold">A Pergunta Central do Livro: "E você, prezado amigo, com sinceridade, a que categoria pertence?".</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 3: Mudança de Eixo -->
+        <div id="slide-3" class="slide-content hidden space-y-6">
+            <h1 class="card-animate text-3xl md:text-4xl font-extrabold text-green-800 text-center">A Mudança de Eixo: O Paradigma da Escola Nova</h1>
+            <div class="md:flex md:space-x-6 space-y-6 md:space-y-0">
+                <!-- Card Modelo Antigo -->
+                <div class="card-animate md:w-1/2 bg-white p-6 md:p-8 rounded-2xl shadow-xl border border-gray-200" style="animation-delay: 0.1s;">
+                    <h2 class="text-3xl font-bold text-gray-700 mb-4">Modelo Antigo (Professauro)</h2>
+                    <h3 class="text-xl font-semibold text-red-600 mb-3">Centralização no Ensinar</h3>
+                    <ul class="list-disc list-inside space-y-2 text-lg text-gray-700">
+                        <li>O professor é o centro do processo.</li>
+                        <li>O aluno é um receptor passivo.</li>
+                        <li>O silêncio é valorizado.</li>
+                        <li>Aprender é memorizar e repetir.</li>
+                    </ul>
+                </div>
+                <!-- Card Modelo Novo -->
+                <div class="card-animate md:w-1/2 bg-white p-6 md:p-8 rounded-2xl shadow-xl border border-emerald-200" style="animation-delay: 0.2s;">
+                    <h2 class="text-3xl font-bold text-emerald-700 mb-4">Modelo Novo (Professor)</h2>
+                    <h3 class="text-xl font-semibold text-green-600 mb-3">Centralização no Aprender</h3>
+                    <ul class="list-disc list-inside space-y-2 text-lg text-gray-700">
+                        <li>Baseado na "Escola Nova" (Piaget, Freire, Dewey, etc.).</li>
+                        <li>O aluno está no eixo do processo.</li>
+                        <li>A curiosidade e a autonomia são o foco.</li>
+                        <li>Aprender é construir significados.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- SLIDE 4: Redefinindo Conceitos-Chave -->
+        <div id="slide-4" class="slide-content hidden space-y-6">
+             <h1 class="card-animate text-3xl md:text-4xl font-extrabold text-green-800 text-center">Redefinindo Conceitos-Chave</h1>
+             
+             <div class="card-animate bg-white p-6 md:p-8 rounded-2xl shadow-xl border border-green-100" style="animation-delay: 0.1s;">
+                <h2 class="text-2xl font-bold text-emerald-700 mb-3">Informação vs. Conhecimento</h2>
+                <ul class="list-disc list-inside space-y-2 text-lg text-gray-700">
+                    <li><strong class="font-semibold">Informação:</strong> Fatos prontos, externos (o que o professauro transmite).</li>
+                    <li><strong class="font-semibold">Conhecimento:</strong> Produto da interação entre o aluno, a informação e o significado que ele atribui. (O que o professor ajuda a construir).</li>
+                </ul>
+            </div>
+            
+            <div class="card-animate bg-white p-6 md:p-8 rounded-2xl shadow-xl border border-green-100" style="animation-delay: 0.2s;">
+                <h2 class="text-2xl font-bold text-emerald-700 mb-3">Instruir vs. Ensinar</h2>
+                <ul class="list-disc list-inside space-y-2 text-lg text-gray-700">
+                    <li><strong class="font-semibold">Instruir:</strong> Linear, exclui criatividade (ex: montar uma rádio).</li>
+                    <li><strong class="font-semibold">Ensinar:</strong> Ajudar o aluno a (re)construir significados e confrontar com a realidade.</li>
+                </ul>
+            </div>
+
+            <div class="card-animate bg-white p-6 md:p-8 rounded-2xl shadow-xl border border-green-100" style="animation-delay: 0.3s;">
+                <h2 class="text-2xl font-bold text-emerald-700 mb-3">Aula</h2>
+                <p class="text-lg text-gray-700">Não é a sala ou a "lição". É uma <strong class="font-semibold">"situação de aprendizagem"</strong>.</p>
+            </div>
+        </div>
+
+        <!-- SLIDE 5: O Pilar da Transformação: A Avaliação -->
+        <div id="slide-5" class="slide-content hidden space-y-6">
+            <h1 class="card-animate text-3xl md:text-4xl font-extrabold text-green-800 text-center">O Pilar da Transformação: A Avaliação</h1>
+            <p class="card-animate text-lg text-center text-gray-700" style="animation-delay: 0.1s;">O livro usa uma aula de ginástica (Dona Marta) para ilustrar a avaliação correta.</p>
+
+            <div class="md:flex md:space-x-6 space-y-6 md:space-y-0">
+                <!-- Card Avaliação do Professauro -->
+                <div class="card-animate md:w-1/2 bg-white p-6 md:p-8 rounded-2xl shadow-xl border border-red-100" style="animation-delay: 0.2s;">
+                    <h2 class="text-3xl font-bold text-red-700 mb-4">Avaliação do "Professauro"</h2>
+                    <h3 class="text-xl font-semibold text-gray-700 mb-3">(Sistema Convencional)</h3>
+                    <ul class="list-disc list-inside space-y-2 text-lg text-gray-700">
+                        <li>Mede "quantidade" de saber.</li>
+                        <li>Esporádica (provas mensais/bimestrais).</li>
+                        <li>Compara alunos entre si.</li>
+                        <li>Punitiva e focada em retenção.</li>
+                    </ul>
+                </div>
+                <!-- Card Avaliação do Professor -->
+                <div class="card-animate md:w-1/2 bg-white p-6 md:p-8 rounded-2xl shadow-xl border border-green-100" style="animation-delay: 0.3s;">
+                    <h2 class="text-3xl font-bold text-green-700 mb-4">Avaliação do "Professor"</h2>
+                    <h3 class="text-xl font-semibold text-gray-700 mb-3">(Aprendizagem Significativa)</h3>
+                    <ul class="list-disc list-inside space-y-2 text-lg text-gray-700">
+                        <li>Mede "progressos".</li>
+                        <li>É contínua e progressiva.</li>
+                        <li>Compara o aluno consigo mesmo.</li>
+                        <li>Foco na <strong class="text-green-800">Autoavaliação:</strong> O aluno percebe sua própria evolução.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 6: P.L.A.C.A. -->
+        <div id="slide-6" class="slide-content hidden space-y-6">
+            <h1 class="card-animate text-3xl md:text-4xl font-extrabold text-green-800 text-center">A "Aula Excelente" em 5 Letras: P.L.A.C.A.</h1>
+            <p class="card-animate text-lg text-center text-gray-700" style="animation-delay: 0.1s;">Antunes define a "aula de placa" (excelente) como aquela que ajuda o aluno a construir a própria aprendizagem.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- P -->
+                <div class="card-animate bg-white p-6 rounded-2xl shadow-xl border border-green-200" style="animation-delay: 0.2s;">
+                    <h2 class="text-5xl font-extrabold text-green-600 mb-3">P</h2>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">Protagonismo</h3>
+                    <p class="text-lg text-gray-700">O aluno é o agente, não o espectador.</p>
+                </div>
+                <!-- L -->
+                <div class="card-animate bg-white p-6 rounded-2xl shadow-xl border border-emerald-200" style="animation-delay: 0.3s;">
+                    <h2 class="text-5xl font-extrabold text-emerald-600 mb-3">L</h2>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">Linguagem</h3>
+                    <p class="text-lg text-gray-700">O aluno deve falar, debater, discutir; "proibir um aluno de falar [...] é proibir um aluno de aprender".</p>
+                </div>
+                <!-- A (Administração) -->
+                <div class="card-animate bg-white p-6 rounded-2xl shadow-xl border border-green-200" style="animation-delay: 0.4s;">
+                    <h2 class="text-5xl font-extrabold text-green-600 mb-3">A</h2>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">Administração de Competências</h3>
+                    <p class="text-lg text-gray-700">A aula deve estimular o pensar, refletir, pesquisar, argumentar.</p>
+                </div>
+                <!-- C -->
+                <div class="card-animate bg-white p-6 rounded-2xl shadow-xl border border-emerald-200" style="animation-delay: 0.5s;">
+                    <h2 class="text-5xl font-extrabold text-emerald-600 mb-3">C</h2>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">Construção de Conhecimentos</h3>
+                    <p class="text-lg text-gray-700">Ligar o que se aprende ao que já se sabe e à vida que se vive.</p>
+                </div>
+                <!-- A (Autoavaliação) -->
+                <div class="card-animate bg-white p-6 rounded-2xl shadow-xl border border-green-200 md:col-span-2 lg:col-span-1" style="animation-delay: 0.6s;">
+                    <h2 class="text-5xl font-extrabold text-green-600 mb-3">A</h2>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">Autoavaliação</h3>
+                    <p class="text-lg text-gray-700">O aluno percebe a "mudança de estado" entre o que sabia antes e o que sabe agora.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 7: Exemplos Práticos -->
+        <div id="slide-7" class="slide-content hidden space-y-6">
+            <h1 class="card-animate text-3xl md:text-4xl font-extrabold text-green-800 text-center">Exemplos Práticos</h1>
+            
+            <div class="md:flex md:space-x-6 space-y-6 md:space-y-0">
+                <!-- Card Professaura -->
+                <div class="card-animate md:w-1/2 bg-white p-6 md:p-8 rounded-2xl shadow-xl border border-red-100" style="animation-delay: 0.1s;">
+                    <h2 class="text-3xl font-bold text-red-700 mb-4 flex items-center"><span class="text-4xl mr-3">😠</span> Professora PROFESSAURA</h2>
+                    <p class="text-lg text-gray-700 mb-3"><strong class="font-semibold">Aula:</strong> Grécia Antiga.</p>
+                    <p class="text-lg text-gray-700 mb-3"><strong class="font-semibold">Método:</strong> Alinhar carteiras, silêncio, copiar o plano da lousa, ouvir a explicação, fazer anotações individuais.</p>
+                    <div class="bg-red-50 border border-red-200 p-4 rounded-lg shadow-inner">
+                        <p class="text-lg text-red-800 font-semibold">Resultado: Aula sem protagonismo, sem linguagem, sem construção de saber.</p>
+                    </div>
+                </div>
+                <!-- Card Dorothéa -->
+                <div class="card-animate md:w-1/2 bg-white p-6 md:p-8 rounded-2xl shadow-xl border border-green-100" style="animation-delay: 0.2s;">
+                    <h2 class="text-3xl font-bold text-green-700 mb-4 flex items-center"><span class="text-4xl mr-3">💡</span> Professora DOROTHÉA</h2>
+                    <p class="text-lg text-gray-700 mb-3"><strong class="font-semibold">Aula:</strong> Conceito de "Falésia".</p>
+                    <p class="text-lg text-gray-700 mb-3"><strong class="font-semibold">Método:</strong> Começa com um "sonho", pede pesquisa em duplas, debate sobre fontes, trabalho em grupos de cores com tarefas (perguntar, comparar, sintetizar), reagrupamento, tarefa final criativa (coral, mímica, desenho).</p>
+                    <div class="bg-green-50 border border-green-200 p-4 rounded-lg shadow-inner">
+                         <p class="text-lg text-green-800 font-semibold">Resultado: Aula com todos os elementos do "P.L.A.C.A.".</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- SLIDE 8: Conclusão -->
+        <div id="slide-8" class="slide-content hidden space-y-6">
+            <h1 class="card-animate text-3xl md:text-4xl font-extrabold text-green-800 text-center">Conclusão: O Desafio de ser "Educador"</h1>
+            <p class="card-animate text-xl text-center text-gray-700" style="animation-delay: 0.1s;">O objetivo final não é ser apenas um professor, mas um educador.</p>
+
+            <div class="card-animate bg-white p-6 md:p-8 rounded-2xl shadow-xl border border-green-100" style="animation-delay: 0.2s;">
+                <h2 class="text-2xl font-bold text-emerald-700 mb-4">O que é Educar?</h2>
+                <ul class="list-disc list-inside space-y-2 text-lg text-gray-700">
+                    <li>Equilibrar o "conservar" (tradição) e o "inovar" (progresso).</li>
+                    <li>Desenvolver os 4 pilares da UNESCO:</li>
+                </ul>
+            </div>
+
+            <!-- 4 Pilares -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="card-animate bg-emerald-100 p-6 rounded-2xl shadow-lg border border-emerald-200 text-center" style="animation-delay: 0.3s;">
+                    <h3 class="text-xl font-bold text-emerald-800">1. Aprender a Conhecer</h3>
+                </div>
+                <div class="card-animate bg-green-100 p-6 rounded-2xl shadow-lg border border-green-200 text-center" style="animation-delay: 0.4s;">
+                    <h3 class="text-xl font-bold text-green-800">2. Aprender a Fazer</h3>
+                </div>
+                 <div class="card-animate bg-emerald-100 p-6 rounded-2xl shadow-lg border border-emerald-200 text-center" style="animation-delay: 0.5s;">
+                    <h3 class="text-xl font-bold text-emerald-800">3. Aprender a Viver Junto</h3>
+                </div>
+                <div class="card-animate bg-green-100 p-6 rounded-2xl shadow-lg border border-green-200 text-center" style="animation-delay: 0.6s;">
+                    <h3 class="text-xl font-bold text-green-800">4. Aprender a Ser</h3>
+                </div>
+            </div>
+
+             <div class="card-animate bg-yellow-100 border-l-4 border-yellow-500 text-yellow-800 p-6 rounded-lg shadow-lg" style="animation-delay: 0.7s;">
+                <h2 class="text-xl font-bold mb-2">Reflexão Final</h2>
+                <p class="text-lg">O livro de Antunes é um convite para que cada docente abandone a rotina do "professauro" e adote a prática dinâmica e centrada no aluno do "educador".</p>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- RODAPÉ ADICIONADO -->
+    <footer class="container mx-auto p-4 md:p-8">
+        <div class="bg-white p-6 rounded-2xl shadow-xl border border-green-100 text-center text-gray-700 font-semibold">
+            Contatos - E-mails: matheus.passos009@academico.ifs.edu.br / paula.bezerra126@academico.ifs.edu.br
+        </div>
+    </footer>
+
+
+    <!-- SCRIPT DA INTERATIVIDADE -->
+    <script>
+        // Função para mostrar o slide clicado e esconder os outros
+        function showSlide(slideId, clickedButton) {
+            // Esconde todos os conteúdos de slide
+            const slides = document.querySelectorAll('.slide-content');
+            slides.forEach(slide => {
+                slide.classList.add('hidden');
+            });
+
+            // Mostra o slide ativo
+            const activeSlide = document.getElementById(slideId);
+            if (activeSlide) {
+                activeSlide.classList.remove('hidden');
+                
+                // Adiciona animação de fade-in aos cartões dentro do slide ativo
+                const cards = activeSlide.querySelectorAll('.card-animate');
+                cards.forEach((card, index) => {
+                    // Reseta a animação para que ela possa tocar novamente
+                    card.style.animation = 'none';
+                    // Força o navegador a refazer o layout
+                    card.offsetHeight; 
+                    // Reaplica a animação
+                    card.style.animation = '';
+                    // Aplica delay de animação
+                    // Se for o primeiro card (cabeçalho da página), não aplica delay
+                    if (card.closest('header')) {
+                         card.style.animationDelay = '0s';
+                    } else {
+                         card.style.animationDelay = `${index * 0.1}s`;
+                    }
+                });
+            }
+
+            // Atualiza o estado ativo dos botões de navegação
+            const buttons = document.querySelectorAll('.nav-button');
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+            if (clickedButton) {
+                clickedButton.classList.add('active');
+            }
+
+            // Garante que o cabeçalho principal esteja sempre visível
+            const header = document.querySelector('header.card-animate');
+            if(header) {
+                 // Reseta a animação do cabeçalho
+                header.style.animation = 'none';
+                header.offsetHeight; 
+                header.style.animation = '';
+                header.style.animationDelay = '0s';
+            }
+        }
+
+        // Mostra o primeiro slide (Introdução) e ativa seu botão ao carregar a página
+        window.onload = () => {
+            const firstButton = document.querySelector('.nav-button');
+            showSlide('slide-introducao', firstButton);
+        };
+    </script>
+
+</body>
+</html>
